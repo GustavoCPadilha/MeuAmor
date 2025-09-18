@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">    
+    <title>Meu Amor</title>
+    <style>
+        .pedido-container {
+            text-align: center;
+            margin-top: 50px;
+            position: relative;
+            height: 300px;
+        }
+
+        .pedido-container h2 {
+            font-size: 2.5rem;
+            color: #e83e8c;
+        }
+
+        #sim, #nao {
+            font-size: 1.5rem;
+            padding: 10px 20px;
+            margin: 20px;
+            cursor: pointer;
+        }
+
+        #nao {
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Feliz dois anos Meu Amor!</h1>
+        <hr>
+        <h2>Hoje se completam dois anos desde que eu tomei a melhor escolha da minha vida!</h2>
+
+        <img src="imagens/dianamoro.jpg" alt="Dia do pedido de namoro" width="270">
+        <p>Dia 13 de Maio de 2023</p>
+        <p>Consegue imaginar que esse dia já faz dois anos? Pois é, pensa quantos momentos incríveis já vivemos, eu fico tão feliz de poder dividir minha vida ao teu lado! <br>Só de imaginar o quanto eu estive nervoso no dia em que foi o <a href="pedidonamoro.html">pedido de namoro</a>! Nossa, meu coração estava quase pulando da boca mas foi TÃO BOMM, sabe por que? Por que eu sabia que você era a pessoa certa pra mim!</p>
+        <img src="imagens/euiela.jpg" width="500" alt="Te Amo">
+        <p>Dia 23 de Março de 2025</p>
+        <p>Nesse período, a gente mudou muito, aprendeu muito um com o outro e principalmente, continuamos <strong>amando</strong> um ao outro com todas as forças possíveis, e isso é algo que eu posso afirmar com toda a certeza!</p>
+        <img src="imagens/nosnapraia.jpg" alt="Nós na praia" width="400">
+        <p>Dia 30 de janeiro de 2025</p>
+        <p>Dúvido que a nossa família botou fé nisso tudo, tipo, dois jovens que nem sabem direito o que é o <strong>amor</strong> querem namorar? Quem diria que esse namoro de adolescentes levaria a gente tão longe.</p>
+        <p>Olha aqui na esquerda, a gente já foi até pra Itapema, dá mais de 450km de distância, fomos longe hein? (Meu Deus que piada ruim me desculpa).</p>
+        <p>Com você, eu aprendi o que realmente é o <strong>amor</strong>, é esse sentimento que me faz estar animado pra caramba <a href="programando.html">programando</a> um site em plena segunda-feira 15:30 da tarde.</p>
+        <p>Brincadeiras a parte, mas essa análogia até que faz sentido! Você é a pessoa que me dá forças, a pessoa mais incrível que já conheci na minha vida que me faz querer tentar ser tão incrível quanto.</p>
+        <p>Queria te agradecer por tudo que você faz por mim, meu amor. Você não tem ideia quanto você faz meus dias, você é a razão pela qual eu existo!</p>
+    </div>
+
+<h2>Por último, tenho um pedido a fazer!</h2>
+
+<div class="pedido-container">
+    <h2>Casa comigo?</h2>
+    <button id="sim" onclick="mostrarMensagem()">Sim!</button>
+    <button id="nao" onclick="moverBotao()">Não 😢</button>
+
+    <div id="resposta">AAAA EU TE AMO 💍💖💖</div>
+</div>
+
+<audio id="musica" src="careless-whisper.mp3"></audio>
+
+<div id="coracoes-container"></div>
+
+<style>
+    #resposta {
+        display: none;
+        margin-top: 30px;
+        font-size: 2rem;
+        color: #d63384;
+        animation: aparecer 1s ease forwards;
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    #coracoes-container {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .coracao {
+        position: absolute;
+        font-size: 2rem;
+        animation: subir 3s linear infinite;
+        color: #ff69b4;
+    }
+
+    @keyframes subir {
+        0% {
+            bottom: 0;
+            opacity: 1;
+            transform: translateX(0);
+        }
+        100% {
+            bottom: 100%;
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+    }
+</style>
+
+<script>
+    function moverBotao() {
+        const botao = document.getElementById('nao');
+        const container = document.querySelector('.pedido-container');
+        const largura = container.offsetWidth - botao.offsetWidth;
+        const altura = container.offsetHeight - botao.offsetHeight;
+
+        const novoX = Math.random() * largura;
+        const novoY = Math.random() * altura;
+
+        botao.style.left = `${novoX}px`;
+        botao.style.top = `${novoY}px`;
+    }
+
+    function mostrarMensagem() {
+        const msg = document.getElementById('resposta');
+        msg.style.display = 'block';
+
+        const audio = document.getElementById('musica');
+        audio.play();
+
+        const container = document.getElementById('coracoes-container');
+        for (let i = 0; i < 30; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('coracao');
+            heart.innerText = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            heart.style.fontSize = `${Math.random() * 1.5 + 1}rem`;
+            container.appendChild(heart);
+        }
+    }
+</script>
+
+</body>
+</html>
